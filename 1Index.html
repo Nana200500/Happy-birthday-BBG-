@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HAPPY BIRTHDAY — BBG ACHIAA ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-left:#8e0000;
+    --bg-mid:#ff6fb1;
+    --bg-right:#8b00b8;
+    --overlay-alpha:0.64;
+  }
+  html, body {
+    height:100%;
+    margin:0;
+    padding:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, var(--bg-left), var(--bg-mid), var(--bg-right));
+    overflow:hidden;
+    color:#fff;
+  }
+
+  canvas#audioCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-3;
+    pointer-events:none;
+    opacity:var(--overlay-alpha);
+  }
+
+  .hearts {
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .heart {
+    position:absolute;
+    font-size:24px;
+    opacity:0.7;
+    will-change: transform, opacity;
+  }
+
+  .wrap {
+    width:90%;
+    max-width:980px;
+    margin:28px auto;
+    position:relative;
+    z-index:2;
+    text-align:center;
+  }
+
+  .title {
+    font-weight:700;
+    font-size:clamp(2rem, 6vw, 4rem);
+    color:#fff;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+
+  .slideshow {
+    position: relative;
+    width:100%;
+    max-width:920px;
+    height:400px;
+    margin:12px auto;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 36px rgba(0,0,0,0.38);
+    background: rgba(0,0,0,0.06);
+  }
+  .slide {
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition: opacity 1s ease;
+  }
+  .slide.active {
+    opacity:1;
+  }
+
+  .video-wrap{
+    margin:14px auto;
+    width:100%;
+    max-width:920px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 30px rgba(0,0,0,0.36);
+  }
+  video#vid {
+    width:100%;
+    display:block;
+  }
+
+  .lyrics {
+    margin:14px auto 6px;
+    max-width:920px;
+    min-height:72px;
+    color:#ffe6f5;
+    font-size:clamp(1rem, 3vw, 1.4rem);
+  }
+  .lyric-line {
+    opacity:0;
+    transform: translateY(6px);
+    transition: opacity 520ms ease, transform 520ms ease;
+  }
+  .lyric-line.active{
+    opacity:1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="audioCanvas"></canvas>
+<div class="hearts" id="heartsContainer"></div>
+
+<div class="wrap">
+  <h1 class="title">HAPPY BIRTHDAY, BBG ACHIAA ❤️</h1>
+
+  <div class="slideshow" id="slideshow"></div>
+
+  <div class="video-wrap">
+    <video id="vid" muted loop autoplay playsinline preload="metadata">
+      <source src="vid1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="lyrics" id="lyricsWrap">
+    <div id="lyricLine" class="lyric-line"></div>
+  </div>
+</div>
+
+<audio id="audio" src="song.mp3" preload="auto" autoplay loop></audio>
+
+<script>
+/* ----------------- Slideshow ----------------- */
+const slideFiles = ['pic1.png','pic2.png','pic3.png','pic4.png','pic5.png'];
+const slideshowEl = document.getElementById('slideshow');
+slideFiles.forEach(src => {
+  const div = document.createElement('div');
+  div.className = 'slide';
+  div.style.backgroundImage = `url('${src}')`;
+  slideshowEl.appendChild(div);
+});
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+function nextSlide() {
+  slides.forEach(s=>s.classList.remove('active'));
+  slides[currentSlide].classList.add('active');
+  currentSlide = (currentSlide+1)%slides.length;
+}
+nextSlide();
+setInterval(nextSlide, 3000);
+
+/* ----------------- Hearts ----------------- */
+const container = document.getElementById('heartsContainer');
+const emojis = ['❤️','💖','💜','💕','💗'];
+function createHeart(){
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left = Math.random()*100+'%';
+  el.style.fontSize = 14+Math.random()*36+'px';
+  el.style.top = '100%';
+  container.appendChild(el);
+
+  let top = 100;
+  const anim = setInterval(()=>{
+    top -= 0.5 + Math.random();
+    el.style.top = top + 'vh';
+    if(top < -10){ clearInterval(anim); container.removeChild(el); }
+  },30);
+}
+setInterval(createHeart, 400);
+
+/* ----------------- Audio Visualizer ----------------- */
+const audioEl = document.getElementById('audio');
+const canvas = document.getElementById('audioCanvas');
+const ctx = canvas.getContext('2d');
+let audioCtx, analyser, dataArray, bufferLength;
+
+function fitCanvas(){
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+fitCanvas();
+window.addEventListener('resize', fitCanvas);
+
+function createAudioNodes(){
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  analyser = audioCtx.createAnalyser();
+  bufferLength = analyser.frequencyBinCount;
+  dataArray = new Uint8Array(bufferLength);
+  const source = audioCtx.createMediaElementSource(audioEl);
+  source.connect(analyser);
+  analyser.connect(audioCtx.destination);
+}
+audioEl.addEventListener('play',()=>{ createAudioNodes(); draw(); if(audioCtx.state==='suspended') audioCtx.resume(); });
+
+function draw(){
+  requestAnimationFrame(draw);
+  if(!analyser) return;
+  analyser.getByteFrequencyData(dataArray);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const barCount = Math.min(64, canvas.width/8);
+  const step = Math.floor(dataArray.length/barCount);
+  const barWidth = canvas.width/barCount*0.65;
+  const gap = canvas.width/barCount*0.35;
+  const baseY = canvas.height*0.85;
+  const grad = ctx.createLinearGradient(0, baseY, 0, baseY-220);
+  grad.addColorStop(0,'rgba(200,12,72,0.95)');
+  grad.addColorStop(0.5,'rgba(255,111,177,0.95)');
+  grad.addColorStop(1,'rgba(176,0,255,0.95)');
+
+  for(let i=0;i<barCount;i++){
+    let sum=0;
+    for(let j=0;j<step;j++) sum += dataArray[i*step+j]||0;
+    let avg = sum/step;
+    let h = (avg/255)*(canvas.height*0.55);
+    let x = i*(barWidth+gap)+(gap/2);
+    let y = baseY-h;
+    ctx.fillStyle = grad;
+    ctx.fillRect(x,y,barWidth,h);
+  }
+}
+
+/* ----------------- Lyrics ----------------- */
+const lyricLines = [
+  "But every time she asks me, \"Do I look okay?\"",
+  "I say, when I see your face, there's not a thing that I would change,",
+  "Cause you're amazing just the way you are.",
+  "And when you smile, the whole world stops and stares for a while,",
+  "Cause girl, you're amazing just the way you are. Yeah.",
+  "Her lips, her lips, I could kiss them all day if she'd let me.",
+  "Her laugh, her laugh, she hates but I think it's so sexy.",
+  "She's so beautiful, uh, and I tell her every day."
+];
+
+const lyricLineEl = document.getElementById('lyricLine');
+function updateLyrics(){
+  const t = audioEl.currentTime;
+  const dur = audioEl.duration || (lyricLines.length*3);
+  let idx = Math.floor((t/dur)*lyricLines.length);
+  if(idx >= lyricLines.length) idx = lyricLines.length-1;
+  if(lyricLineEl.textContent !== lyricLines[idx]){
+    lyricLineEl.classList.remove('active');
+    void lyricLineEl.offsetWidth;
+    lyricLineEl.textContent = lyricLines[idx];
+    lyricLineEl.classList.add('active');
+  }
+}
+setInterval(updateLyrics, 250);
+</script>
+</body>
+  </html>
