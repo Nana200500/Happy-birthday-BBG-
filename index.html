@@ -6,7 +6,7 @@
 <title>HAPPY BIRTHDAY — BBG ACHIAA ❤️</title>
 
 <!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -28,7 +28,6 @@
     overflow:auto;
   }
 
-  /* Canvas visualizer */
   canvas#audioCanvas{
     position:fixed;
     inset:0;
@@ -75,7 +74,6 @@
     font-size:1.05rem;
   }
 
-  /* hearts */
   .hearts{
     position:fixed;
     inset:0;
@@ -92,7 +90,6 @@
     font-size:22px;
   }
 
-  /* main container */
   .wrap {
     width:94%;
     max-width:980px;
@@ -114,12 +111,11 @@
   h1.title {
     font-family: 'Poppins', sans-serif;
     font-weight:800;
-    font-size: clamp(2rem, 6.2vw, 3.6rem);
+    font-size: clamp(2.2rem, 6.5vw, 3.8rem);
     margin:6px 0 6px;
     color: #fff;
-    text-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    text-shadow: 0 10px 34px rgba(0,0,0,0.3);
     letter-spacing:0.02em;
-    text-transform:uppercase;
   }
 
   p.message {
@@ -150,28 +146,17 @@
     opacity:0;
     transform-origin:center center;
   }
-
   .slide.fadeIn{ animation: fadeAnim 15s infinite; }
   .slide.slideIn{ animation: slideAnim 15s infinite; }
   .slide.zoomIn{ animation: zoomAnim 15s infinite; }
   .slide.rotateIn{ animation: rotateAnim 15s infinite; }
   .slide.panIn{ animation: panAnim 15s infinite; }
 
-  @keyframes fadeAnim {
-    0%,10%{ opacity:0; } 12%,78%{ opacity:1; } 90%,100%{ opacity:0; }
-  }
-  @keyframes slideAnim {
-    0%{ transform: translateX(100%); opacity:0; } 12%{ transform:translateX(0); opacity:1; } 78%{ opacity:1; } 90%{ transform:translateX(-100%); opacity:0; } 100%{ opacity:0;}
-  }
-  @keyframes zoomAnim {
-    0%{ transform:scale(1); opacity:0; } 12%{ transform:scale(1.06); opacity:1; } 78%{ } 92%{ transform:scale(1.12); opacity:0; } 100%{ opacity:0; }
-  }
-  @keyframes rotateAnim {
-    0%{ transform: rotate(-6deg) scale(0.98); opacity:0; } 12%{ transform: rotate(0deg) scale(1); opacity:1;} 78%{} 92%{ transform:rotate(6deg) scale(1.03); opacity:0;} 100%{opacity:0;}
-  }
-  @keyframes panAnim {
-    0%{ transform:translateY(8%); opacity:0 } 12%{ transform:translateY(0); opacity:1 } 78%{} 92%{ transform:translateY(-8%); opacity:0 } 100%{opacity:0}
-  }
+  @keyframes fadeAnim {0%,10%{opacity:0}12%,78%{opacity:1}90%,100%{opacity:0}}
+  @keyframes slideAnim {0%{transform:translateX(100%);opacity:0}12%{transform:translateX(0);opacity:1}78%{opacity:1}90%{transform:translateX(-100%);opacity:0}100%{opacity:0}}
+  @keyframes zoomAnim {0%{transform:scale(1);opacity:0}12%{transform:scale(1.06);opacity:1}78%{}92%{transform:scale(1.12);opacity:0}100%{opacity:0}}
+  @keyframes rotateAnim {0%{transform:rotate(-6deg) scale(0.98);opacity:0}12%{transform:rotate(0deg) scale(1);opacity:1}78%{}92%{transform:rotate(6deg) scale(1.03);opacity:0}100%{opacity:0}}
+  @keyframes panAnim {0%{transform:translateY(8%);opacity:0}12%{transform:translateY(0);opacity:1}78%{}92%{transform:translateY(-8%);opacity:0}100%{opacity:0}}
 
   .video-wrap{
     margin:14px auto;
@@ -194,39 +179,20 @@
     align-items:center;
     justify-content:center;
     color:#ffe6f5;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Dancing Script', cursive;
     font-size: clamp(1.05rem, 3.2vw, 1.45rem);
     text-align:center;
     text-shadow: 0 8px 30px rgba(0,0,0,0.45);
   }
-  .lyric-line {
-    opacity:0;
-    transform: translateY(6px);
-    transition: opacity 520ms ease, transform 520ms ease;
-    max-width:94%;
-  }
-  .lyric-line.active{ opacity:1; transform: translateY(0); }
+  .lyric-line { opacity:0; transform:translateY(6px); transition:opacity 520ms ease,transform 520ms ease; max-width:94%; }
+  .lyric-line.active{ opacity:1; transform:translateY(0); }
 
-  .controls{
-    display:flex;
-    gap:10px;
-    justify-content:center;
-    margin-top:12px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    padding:10px 14px;
-    border-radius:999px;
-    border:none;
-    font-weight:700;
-    cursor:pointer;
-    color:#fff;
-  }
+  .controls{ display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+  .btn{ padding:10px 14px; border-radius:999px; border:none; font-weight:700; cursor:pointer; color:#fff; }
   .btn.play{ background: linear-gradient(90deg,#ff6fb1,#b000ff); box-shadow:0 8px 30px rgba(176,11,90,0.12); }
   .btn.secondary{ background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.05); }
 
   .hint{ margin-top:8px; color: rgba(255,255,255,0.85); font-size:0.92rem; text-align:center; }
-
   footer{ margin:18px 0 36px; text-align:center; color:rgba(255,255,255,0.82); font-size:0.86rem; }
 
   @media (max-width:560px){
@@ -242,7 +208,7 @@
 
 <div id="tapOverlay" class="tapOverlay" role="button" aria-hidden="true">
   <div>
-    <h2 style="font-family:'Poppins',sans-serif;font-size:2.1rem;margin:0 0 12px;">Tap to play — HAPPY BIRTHDAY 🎶</h2>
+    <h2 style="font-family:'Great Vibes',cursive;font-size:2.1rem;margin:0 0 12px;">Tap to play — HAPPY BIRTHDAY 🎶</h2>
     <button id="tapPlay" class="tapBtn">Play Now</button>
     <p style="margin-top:12px; opacity:0.95;">If audio doesn't start automatically, tap anywhere once.</p>
   </div>
@@ -253,22 +219,21 @@
 <div class="wrap">
   <div class="card">
     <h1 class="title">HAPPY BIRTHDAY, BBG ACHIAA ❤️</h1>
-
     <p class="message">
       Another year older, but don’t worry — you’re still younger than you’ll be next year!
       I’m so grateful to have you in my life — you’re not just a friend, you’re family.
       Thank you for all the laughter, the late-night talks, the crazy fights😂, and the endless support🔥🔥🔥
     </p>
 
+    <!-- slideshow -->
     <div class="slideshow" id="slideshow" aria-hidden="false"></div>
 
+    <!-- video -->
     <div class="video-wrap">
-      <video id="vid" muted loop playsinline preload="metadata">
-        <source src="https://drive.google.com/uc?export=download&id=1eg_SqZvX_LrxiBZ6HXzhvKGCmDSimWyU" type="video/mp4">
-        Your browser doesn't support video.
-      </video>
+      <video id="vid" muted loop playsinline preload="metadata" src="vid1.mp4"></video>
     </div>
 
+    <!-- lyrics -->
     <div class="lyrics" id="lyricsWrap">
       <div id="lyricLine" class="lyric-line"></div>
     </div>
@@ -279,81 +244,155 @@
       <button id="openEdit" class="btn secondary">Edit Lyrics</button>
     </div>
 
-    <div class="hint">Tip: all media is loaded online via Google Drive. Stay connected to view content.</div>
+    <div class="hint">Tip: place all media files in the same folder as this HTML file.</div>
   </div>
 </div>
 
 <footer>Made with ❤️ for ACHIAA — © NanaB · Maxwell & NB</footer>
 
-<audio id="audio" preload="auto" src="https://drive.google.com/uc?export=download&id=1h99X6w-150PIZbz9PYYhtI3K-WuZJBI8" crossorigin="anonymous" loop></audio>
-
-<!-- Lyrics modal omitted for brevity -->
+<audio id="audio" preload="auto" src="song.mp3" crossorigin="anonymous" loop></audio>
 
 <script>
-/* ----------------- Slide files & build slideshow ----------------- */
-const slideFiles = [
-  'https://drive.google.com/uc?export=download&id=1b5jtH9P-VUHRy035xwGpl9gvHUq7hqFf',
-  'https://drive.google.com/uc?export=download&id=1Dvd62VMlv6sqNG3JSQ7Z6ihRsjgBK9c0',
-  'https://drive.google.com/uc?export=download&id=1XphOa72z3ai54TPPy_l16zYrgkysEHUb',
-  'https://drive.google.com/uc?export=download&id=1OmezW6G5ANIsnQ_6zRfWTOjRjmcidk24',
-  'https://drive.google.com/uc?export=download&id=1fAjG07s6Ne3ANaB78VqGGxI82yx_gOPT'
-];
+const slideFiles = ['pic1.png','pic2.png','pic3.png','pic4.png','pic5.png'];
 const animations = ['fadeIn','slideIn','zoomIn','rotateIn','panIn'];
 const slideDuration = 3000;
-
 const slideshowEl = document.getElementById('slideshow');
 
 function buildSlides(){
-  slideshowEl.innerHTML = '';
-  const total = slideFiles.length;
+  slideshowEl.innerHTML='';
+  const total=slideFiles.length;
   for(let i=0;i<total;i++){
-    const s = document.createElement('div');
-    s.className = 'slide ' + animations[i % animations.length];
-    s.style.backgroundImage = `url("${slideFiles[i]}")`;
-    const totalCycleSec = (slideDuration * total) / 1000;
-    s.style.animationDuration = totalCycleSec + 's';
-    s.style.animationDelay = -(i * slideDuration / 1000) + 's';
+    const s=document.createElement('div');
+    s.className='slide '+animations[i%animations.length];
+    s.style.backgroundImage=`url("${slideFiles[i]}")`;
+    const totalCycleSec=(slideDuration*total)/1000;
+    s.style.animationDuration=totalCycleSec+'s';
+    s.style.animationDelay=-(i*slideDuration/1000)+'s';
     slideshowEl.appendChild(s);
   }
 }
 buildSlides();
 
-/* ----------------- Hearts ----------------- */
+// Hearts
 (function makeHearts(){
-  const container = document.getElementById('heartsContainer');
-  const emojis = ['❤️','💖','💜','💕','💗'];
-  const count = 14;
+  const container=document.getElementById('heartsContainer');
+  const emojis=['❤️','💖','💜','💕','💗'];
+  const count=14;
   for(let i=0;i<count;i++){
-    const el = document.createElement('div');
-    el.className = 'heart';
-    el.textContent = emojis[i % emojis.length];
-    const left = 4 + Math.random()*92;
-    const size = 14 + Math.random()*36;
-    const top = 80 + Math.random()*25;
-    el.style.left = left + '%';
-    el.style.top = top + 'vh';
-    el.style.fontSize = size + 'px';
-    el.style.opacity = 0.5 + Math.random()*0.45;
+    const el=document.createElement('div');
+    el.className='heart';
+    el.textContent=emojis[i%emojis.length];
+    const left=4+Math.random()*92;
+    const size=14+Math.random()*36;
+    const top=80+Math.random()*25;
+    el.style.left=left+'%';
+    el.style.top=top+'vh';
+    el.style.fontSize=size+'px';
+    el.style.opacity=0.5+Math.random()*0.45;
     container.appendChild(el);
   }
 })();
 
-/* ----------------- Audio & Visualizer ----------------- */
-// (keep your visualizer code here unchanged)
+// Audio & visualizer
+const audioEl=document.getElementById('audio');
+const canvas=document.getElementById('audioCanvas');
+const ctx=canvas.getContext('2d');
+let audioCtx, analyser, sourceNode, dataArray, bufferLength, rafId;
 
-const lyricLines = [
-  "But every time she asks me, \"Do I look okay?\"",
-  "I say, when I see your face, there's not a thing that I would change,",
-  "Cause you're amazing just the way you are.",
-  "And when you smile, the whole world stops and stares for a while,",
-  "Cause girl, you're amazing just the way you are. Yeah.",
-  "Her lips, her lips, I could kiss them all day if she'd let me.",
-  "Her laugh, her laugh, she hates but I think it's so sexy.",
-  "She's so beautiful, uh, and I tell her every day."
-];
+function fitCanvas(){
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=Math.floor(canvas.clientWidth*dpr);
+  canvas.height=Math.floor(canvas.clientHeight*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', fitCanvas);
+fitCanvas();
 
-// (rest of lyrics display/update JS unchanged)
-</script>
+function makeGradient(baseY){
+  const g=ctx.createLinearGradient(0, baseY, 0, baseY-220);
+  g.addColorStop(0,'rgba(200,12,72,0.95)');
+  g.addColorStop(0.5,'rgba(255,111,177,0.95)');
+  g.addColorStop(1,'rgba(176,0,255,0.95)');
+  return g;
+}
 
-</body>
-</html>
+function createAudioNodes(){
+  if(audioCtx) return;
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  analyser=audioCtx.createAnalyser();
+  analyser.fftSize=2048;
+  bufferLength=analyser.frequencyBinCount;
+  dataArray=new Uint8Array(bufferLength);
+  sourceNode=audioCtx.createMediaElementSource(audioEl);
+  sourceNode.connect(analyser);
+  analyser.connect(audioCtx.destination);
+}
+
+function roundRect(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r);
+  c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y,x,y,r);
+  c.arcTo(x,y,x+r,y,r);
+  c.closePath();
+}
+
+function drawVisualizer(){
+  if(!analyser) return;
+  analyser.getByteFrequencyData(dataArray);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+  const barCount=Math.min(64,Math.floor(w/8));
+  const step=Math.max(1,Math.floor(bufferLength/barCount));
+  const barWidth=(w/barCount)*0.65;
+  const gap=(w/barCount)*0.35;
+  const baseY=h*0.85;
+  const grad=makeGradient(baseY);
+  let bass=0;
+  const bassBins=6;
+  for(let b=0;b<bassBins;b++) bass+=(dataArray[b]||0);
+  bass=(bass/(bassBins*255));
+  const hearts=document.querySelectorAll('.heart');
+  const scale=0.95+bass*0.5;
+  hearts.forEach(hEl=>{hEl.style.transform=(hEl.style.transform||'')+` scale(${scale})`;hEl.style.filter=`drop-shadow(0 8px 22px rgba(255,120,190,${0.18+bass*0.6}))`;});
+  for(let i=0;i<barCount;i++){
+    const idx=i*step;
+    let sum=0;
+    for(let j=0;j<step;j++) sum+=dataArray[idx+j]||0;
+    const avg=sum/step;
+    const maxBarHeight=h*0.55;
+    const barHeight=(avg/255)*maxBarHeight;
+    const x=i*(barWidth+gap)+(gap/2);
+    const y=baseY-barHeight;
+    ctx.save();
+    ctx.fillStyle=grad;
+    ctx.shadowColor='rgba(255,120,190,0.9)';
+    ctx.shadowBlur=20;
+    roundRect(ctx,x,y,barWidth,barHeight,barWidth*0.45);
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.fillStyle='rgba(255,255,255,0.06)';
+    ctx.fillRect(x,y,barWidth,Math.min(6,barHeight));
+    ctx.restore();
+  }
+  rafId=requestAnimationFrame(drawVisualizer);
+}
+
+const playBtn=document.getElementById('playBtn');
+const pauseBtn=document.getElementById('pauseBtn');
+const tapOverlay=document.getElementById('tapOverlay');
+const tapPlay=document.getElementById('tapPlay');
+
+function startEverything(){
+  createAudioNodes();
+  if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+  audioEl.play().then(()=>{playBtn.style.display='none';pauseBtn.style.display='inline-block';tapOverlay.classList.remove('show');drawVisualizer();}).catch(()=>{tapOverlay.classList.add('show');});
+}
+function pauseEverything(){audioEl.pause();cancelAnimationFrame(rafId);playBtn.style.display='inline-block';pauseBtn.style.display='none';}
+
+playBtn.addEventListener('click',()=>{startEverything();});
+pauseBtn.addEventListener('
